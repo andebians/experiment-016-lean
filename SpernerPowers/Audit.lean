@@ -1,0 +1,7 @@
+import SpernerPowers.Statements
+
+#print axioms SpernerPowers.sperner_implication_covering
+#print axioms SpernerPowers.three_cyclic_implication_covering
+#print axioms SpernerPowers.pow_unit_shift_eq
+#print axioms SpernerPowers.exists_mem_notMem_of_card_eq
+#print axioms SpernerPowers.sized_layer_isAntichain
