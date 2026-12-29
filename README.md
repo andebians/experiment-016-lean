@@ -2,6 +2,8 @@
 
 Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf)), version 2, 29 December 2026. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them.
 
+Published on certXiv as [certxiv:2612.00214v1](https://certxiv.org/abs/certxiv:2612.00214v1) (29 December 2026), bound to commit [1ee5ecc](https://github.com/andebians/experiment-016-lean/tree/1ee5eccdeb6b2ff5524a4f28894c5588b8264478).
+
 It continues Experiments 004, 010 and 011/014 of [Math Experiments](https://math-experiments.bernhard.im/).
 
 ## Results
