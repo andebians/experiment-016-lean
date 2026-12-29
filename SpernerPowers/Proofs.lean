@@ -1,4 +1,6 @@
 import SpernerPowers.Definitions
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Tactic.Tauto
 
 namespace SpernerPowers
 
@@ -40,7 +42,7 @@ theorem sperner_implication_covering {m k : ℕ} (primes : Fin m → ℕ)
     ∃ a b : Fin m, a ≠ b ∧ ∀ j : Fin k, S j ∈ ImplicationMonoid (primes a) (primes b) := by
   classical
   by_contra hnone
-  push_neg at hnone
+  push Not at hnone
   let sig : Fin m → Finset (Fin k) := DivSignature primes S
   have hinj : Function.Injective sig := by
     intro a b hab
@@ -73,7 +75,7 @@ theorem three_cyclic_implication_covering (p₁ p₂ p₃ : ℕ) (s t : ℤ) :
     (s ∈ ImplicationMonoid p₂ p₃ ∧ t ∈ ImplicationMonoid p₂ p₃) ∨
     (s ∈ ImplicationMonoid p₃ p₁ ∧ t ∈ ImplicationMonoid p₃ p₁) := by
   unfold ImplicationMonoid
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   by_cases h1s : ((p₁ : ℤ) ∣ s) <;>
   by_cases h2s : ((p₂ : ℤ) ∣ s) <;>
   by_cases h3s : ((p₃ : ℤ) ∣ s) <;>
@@ -95,7 +97,7 @@ theorem pow_unit_shift_eq {G : Type*} [Group G] (x : G) (p w h : ℕ) (hh : 1 �
     _ = p * w ^ h := by
       congr 1
       rcases Nat.exists_eq_succ_of_ne_zero (Nat.one_le_iff_ne_zero.mp hh) with ⟨n, rfl⟩
-      simp [pow_succ', Nat.succ_sub_one]
+      simp [pow_succ']
     _ = w ^ h * p := Nat.mul_comm p (w ^ h)
 
 end SpernerPowers

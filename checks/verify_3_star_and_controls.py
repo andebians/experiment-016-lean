@@ -18,11 +18,11 @@ Standard library only. Executes:
    - Recovers every cross-commutation edge (C_i, C_m) in E_{i,m} from elements z of order p_i * p_m
      via the projections z^{s^{p_i - 1}} = x_i and z^{t^{p_m - 1}} = x_m — both explicit iterates
      of s and t!
-   - Verified explicitly on THREE non-abelian finite groups where 010's uniform commutation and
-     011-014's abelian complement fail:
-     (a) F_5^2 \rtimes S_3 (order 150, exponent 30 = 2 * 3 * 5, 3 primes, CRT pair {s, t} = {15? -> 5*u, 6*k} = {35, 12});
+   - Verified on three groups with non-abelian complement (not covered by 011-014). The three-prime
+     groups (a), (b) are covered by Theorem 3 of 010 (spokes never commute); (c) is not:
+     (a) F_5^3 \rtimes S_3 (order 750, exponent 30 = 2 * 3 * 5, 3 primes, CRT pair {s, t} = {5, 12});
      (b) F_7^3 \rtimes A_4 (order 4,116, exponent 42 = 2 * 3 * 7, 3 primes, non-abelian A_4 complement);
-     (c) F_{11}^3 \rtimes A_5 (order 79,860, exponent 660 = 2 * 3 * 5 * 11, 4 primes, NON-SOLVABLE
+     (c) F_{11}^3 \rtimes A_5 (order 79,860, exponent 330 = 2 * 3 * 5 * 11, 4 primes, NON-SOLVABLE
          icosahedral simple complement A_5 in SL_3(F_{11}), CRT pair {s, t} = {77, 90}!).
 3. Hierarchy Control (Conformal equivalence != 1-wise power equivalence ~_5^{(1)}):
    - Constructs two explicit exponent-6 finite groups G_conf, H_conf = (F_3^2 \rtimes C_2)^3 of order
@@ -343,7 +343,7 @@ def test_star_groups() -> None:
     assert len(mats_a4) == 12
     verify_star_reconstruction_on_semidirect("F_7^3 : A_4", 7, 3, mats_a4, mul_a4, (2, 3))
 
-    # 3) F_{11}^3 \rtimes A_5 (order 79,860, exponent 660 = 2 * 3 * 5 * 11, NON-SOLVABLE icosahedral group!):
+    # 3) F_{11}^3 \rtimes A_5 (order 79,860, exponent 330 = 2 * 3 * 5 * 11, NON-SOLVABLE icosahedral group!):
     #    phi = 8 mod 11 (8^2 - 8 - 1 = 55 === 0 mod 11), u = (1, 8, 7), A = 6 u u^T - I mod 11, B = cyclic shift
     u = (1, 8, 7)
     g2_a5 = tuple(tuple((6 * u[i] * u[j] - (1 if i == j else 0)) % 11 for j in range(3)) for i in range(3))

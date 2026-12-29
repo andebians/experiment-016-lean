@@ -1,31 +1,46 @@
 # experiment-016
 
-Standalone research repository for Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf), version 1, 23 December 2026).
+Math Experiments 016, *Sperner compression and flag-complex duality for power maps in finite groups* ([paper/note.pdf](paper/note.pdf)). Version 1, 29 December 2026. Text, proofs and programs were generated primarily by AI systems under human direction. No human expert has reviewed them.
 
-This project continues the power-map equivalence programme of Experiments 004, 010, and 011/014 (`~_5^(k)` vs. `~_2`), while adopting multi-layer verification practices inspired by `anthropics/crypto-notes` (separated Lean `Definitions` / `Statements` / `Proofs` / `Sharpness` / `Audit` modules, standalone claim & citation auditing, and automated mutation testing of every verification script).
+It continues Experiments 004, 010 and 011/014.
 
 ## Main results
 
-Let $P_t(x) = x^t$ ($t \in \mathbb{Z}$) on finite groups $G, H$. Write $G \sim_2 H$ if one bijection intertwines every $P_t$, and $G \sim_5^{(k)} H$ if every $k$-element subset $S \subseteq \mathbb{Z}$ admits a common intertwining bijection.
+Let $P_t(x) = x^t$ on finite groups $G, H$. Write $G \sim_2 H$ if one bijection intertwines every $P_t$, and $G \sim_5^{(k)} H$ if every set of at most $k$ integers admits a common intertwining bijection.
 
-| Paper | Statement | Verification in v1 |
+| Paper | Statement | New? |
 |---|---|---|
-| **Theorem 1** (`\ref{thm:flag}`) | Complete necessary and sufficient characterisation of $G \sim_2 H$ for arbitrary finite groups via poset isomorphisms of primary cyclic-subgroup trees $\mathcal{C}_{p_i}(G)$ preserving the $m$-partite cross-prime commutation flag complex $\Delta(\Gamma(G))$, with $|G| = \sum_{K \in \Delta(\Gamma(G))} \prod_{C \in K} \varphi(|C|)$. | Complete written proof; constructive surgery executed in `checks/verify_1_sperner.py` |
-| **Theorem 2** (`\ref{thm:sperner}`) | **Universal Sperner compression:** for any $k \ge 1$ and any $m \le \binom{k}{\lfloor k/2 \rfloor}$ primes, one explicit $k$-element exponent set $S_0$ (built from uniform $\lceil k/2 \rceil$-subsets) forces $G \sim_2 H$ for **arbitrary** finite groups with $\pi(G), \pi(H) \subseteq \{p_1, \dots, p_m\}$. Drops required exponents from $m$ to $(1+o(1))\log_2 m$ (e.g. $4$ exponents for up to $6$ primes, $6$ for up to $20$). | Complete written proof; verified up to $k=6, m=20$ and executed constructively on $S_5$, $D_{18}\times C_5$, and a $5$-prime group of order $2,310$ compressed to $4$ exponents in `checks/verify_1_sperner.py` |
-| **Theorem 3** (`\ref{thm:star}`) | **Star-commutation two-power theorem:** for squarefree-exponent groups with star-shaped cross-prime commutation around one hub prime $p_m$ (including non-abelian and non-solvable complements), equality of element-order spectra plus one explicit primitive-root CRT pair $\{s, t\}$ forces $G \sim_2 H$ for arbitrarily large $m$. | Complete written proof; verified element-by-element on $\mathbb{F}_5^3 \rtimes S_3$ ($750$), $\mathbb{F}_7^3 \rtimes A_4$ ($4,116$), and non-solvable $\mathbb{F}_{11}^3 \rtimes A_5$ ($79,860$, pair $\{77, 90\}$) in `checks/verify_3_star_and_controls.py` |
-| **Theorem 4** (`\ref{thm:duality}`) | **Sperner duality & flag-complex sharpness:** every $k$-subset of $\mathbb{Z}$ lies in some implication monoid $\mathcal{M}_{a \to b} = \{t : p_a \mid t \implies p_b \mid t\}$ iff $m > \binom{k}{\lfloor k/2 \rfloor}$ ($3$ cyclic monoids suffice at $k=2, m=3$), and a bipartite parity-deck construction produces triangle-free primary flag-complex power systems with $X \sim_5^{(k)} Y$ and $X \not\sim_2 Y$ for every $k \ge 1$ and $m > \binom{k}{\lfloor k/2 \rfloor}$ ($m \ge 3$). | Complete written proof; verified on the $85$-element holonomy pair ($E=30$) and parity-deck systems at $(k,m)=(2,3)$ ($|X|=1,121$) and $(3,4)$ ($|X|=32,001$) in `checks/verify_2_flag_complex.py` |
+| Theorem 1 | $G \sim_2 H$ iff the posets of cyclic subgroups of prime power order are isomorphic by maps that respect commutation between different primes. | No. Reformulation of Theorem 1.7 of Fernandes, Qureshi, Reis and Ribas (arXiv:2609.20516). Compare Proposition 6 of 004 and Lemma 1 of 010. |
+| Theorem 2 | For $m \le \binom{k}{\lfloor k/2 \rfloor}$ primes, one explicit set of at most $k$ exponents forces $G \sim_2 H$ for all finite groups with prime divisors among these primes. Example: 4 exponents for 6 primes. | We found no earlier statement for $k < m$. That one exponent per prime suffices is in the [addendum to 004](https://github.com/andebians/math-experiments/blob/main/experiments/004/prime-powers.md) of 12 December. The antichains are classical (completely separating systems, Dickson 1969, Spencer 1970). |
+| Theorem 3 | For squarefree exponent, if elements of different "spoke" primes never commute, equal numbers of elements of each order and one explicit pair $\{s,t\}$ force $G \sim_2 H$, for any number of primes. | No. Special case of the [colouring theorem](https://github.com/andebians/math-experiments/blob/main/experiments/004/mixed-primes.md) in an addendum to 004 of 12 December, with a shorter proof. |
+| Theorem 4 | (a) Every $k$-subset of $\mathbb Z$ lies in some monoid $\{t : p_a \mid t \Rightarrow p_b \mid t\}$ iff $m > \binom{k}{\lfloor k/2 \rfloor}$. (b) Above this threshold ($m \ge 3$), abstract power systems separate $\sim_5^{(k)}$ from $\sim_2$. | (a) is Sperner's theorem in other words. For (b), the case $k=2$, $m=3$ is in Section 6 of [a note to 010](https://github.com/andebians/math-experiments/blob/main/experiments/010/nine.md); we found no earlier statement for general $k$ and $m$. |
 
-## Verification status and reproducibility
+The systems in Theorem 4(b) are not known to come from groups. Whether $\sim_5^{(2)}$ implies $\sim_2$ for all finite groups remains open.
+
+The literature search (arXiv and web, 29 December 2026) was not exhaustive. No priority claim is made.
+
+## What is checked, and how
+
+| | Written proof | Python | Lean 4 |
+|---|---|---|---|
+| Theorem 1 | yes | algorithm run on examples with $H$ a relabelled copy of $G$ | no |
+| Theorem 2 | yes | same examples; search on small abstract systems (`audit/`) | two elementary lemmas only |
+| Theorem 3 | yes | three groups, orders 750, 4,116 and 79,860; search on small abstract systems (`audit/`) | no |
+| Theorem 4(a) | yes | $k \le 4$ | direction "if" and the case $k=2$, $m=3$ |
+| Theorem 4(b) | yes | $(k,m) = (2,3)$ and $(3,4)$ | no |
 
 ```bash
 sh verify.sh
 ```
 
-Runs all five registered checks in `certxiv.json` (standard-library Python 3 only, `< 30s` total):
-1. `checks/verify_1_sperner.py` — Sperner schedules ($k=1..6$, up to $20$ primes), height-dependent unit-shift conjugation, one-prime-at-a-time constructive tree reconstruction, positive & negative controls.
-2. `checks/verify_2_flag_complex.py` — Sperner implication-monoid covering equivalence, $85$-element holonomy separation ($E=30$), and $(2,3)$ / $(3,4)$ bipartite parity-deck flag-complex sharpness with intrinsic component $4$-cycle invariant.
-3. `checks/verify_3_star_and_controls.py` — primitive-root CRT star reconstruction up to non-solvable $\mathbb{F}_{11}^3 \rtimes A_5$ (order $79,860$) and the $5,832$-element exponent-$6$ conformal vs. $\sim_5^{(1)}$ control.
-4. `tools/audit_claims.py` — verifies theorem labels, bibliography completeness, absence of bare inline identifiers, PDF validity, and Lean token hygiene.
-5. `tools/mutate_checks.py` — plants $12$ targeted mathematical and code mutations into temporary copies of `checks/verify_*.py` and asserts a $12/12$ ($100\%$) mutant kill rate.
+runs the five programs listed in `certxiv.json` (Python 3 standard library only). `tools/mutate_checks.py` checks that 12 planted faults are noticed; some of them only invert an assertion, so this says little about coverage.
 
-**Lean 4 status (honest scope statement):** The companion Lean 4.34.1 package `SpernerPowers/` (pinned to Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`) formalises the combinatorial Sperner-duality core (`sperner_implication_covering`, `three_cyclic_implication_covering`, `pow_unit_shift_eq`, `exists_mem_notMem_of_card_eq`, `sized_layer_isAntichain`). Because this repository was generated autonomously inside a workspace sandbox without access to `~/.elan`, `lake build` was **not** executed in version 1; run `RUN_LEAN=1 sh verify.sh` (or `sh tools/verify_lean.sh`) locally with `elan` enabled to build and replay the Lean modules with `leanchecker`. The manuscript PDF is compiled with `tectonic paper/note.tex`.
+```bash
+sh tools/verify_lean.sh
+```
+
+fetches Mathlib, builds the package `SpernerPowers` (Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`), checks that all 8 theorems use only `propext`, `Classical.choice` and `Quot.sound`, and replays all 6 modules with `leanchecker`. With the dependencies already in `.lake`, set `SKIP_FETCH=1`. This passed on 29 December 2026 on macOS (arm64).
+
+The programs in [audit/](audit/README.md) were written separately from `checks/`; part of them needs `nauty`.
+
+The PDF is built with `tectonic paper/note.tex`.

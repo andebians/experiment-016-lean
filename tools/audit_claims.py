@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""
 audit_claims.py — Structural, bibliography, Lean-hygiene, and claim-coverage auditor
-for Experiment 016 (following `science-verification` and `PORTFOLIO-AUDIT.md`).
+for Experiment 016.
 
 Checks:
 1. `certxiv.json` exists, parses cleanly, and every listed script exists and is non-empty.

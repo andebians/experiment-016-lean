@@ -1,5 +1,8 @@
 import SpernerPowers.Statements
 
+#print axioms SpernerPowers.one_mem_implicationMonoid
+#print axioms SpernerPowers.mul_mem_implicationMonoid
+#print axioms SpernerPowers.divSignature_subset_iff
 #print axioms SpernerPowers.sperner_implication_covering
 #print axioms SpernerPowers.three_cyclic_implication_covering
 #print axioms SpernerPowers.pow_unit_shift_eq

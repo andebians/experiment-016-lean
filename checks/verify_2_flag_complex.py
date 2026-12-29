@@ -12,7 +12,7 @@ Standard library only. Executes:
      and k=5 (m=10 vs m=11).
    - Verifies that at (k=2, m=3, E=30), already the THREE cyclic implication monoids
      M_{1->2}, M_{2->3}, M_{3->1} cover all 900 ordered pairs in (Z/30Z)^2.
-2. Minimal 85-element 3-partite holonomy flag-complex separation at (k=2, m=3, E=30):
+2. 85-element 3-partite holonomy flag-complex separation at (k=2, m=3, E=30):
    - Builds the 12-cycle vs two-6-cycles 3-partite matching flag-complex pair (|X| = |Y| = 85),
      verifies all flag-complex and power-map axioms, verifies explicit intertwining bijections
      for M_{1->2}, M_{2->3}, M_{3->1} (hence every pair {s, t} subset Z has a witness: X ~_5^{(2)} Y),
@@ -96,7 +96,7 @@ def check_sperner_covering_equivalence() -> None:
 
 def test_minimal_85_element_holonomy() -> None:
     """
-    Minimal 85-element 3-partite flag-complex pair at E = 30 (|V_1| = |V_2| = |V_3| = 4):
+    85-element 3-partite flag-complex pair at E = 30 (|V_1| = |V_2| = |V_3| = 4):
       E_12 = {(i, i)}, E_23 = {(i, i)},
       E_13(X) = {(i, (i+1)%4)} (one 12-cycle, 0 triangles),
       E_13(Y) = {(0,1), (1,0), (2,3), (3,2)} (two 6-cycles, 0 triangles).
@@ -225,7 +225,7 @@ def test_minimal_85_element_holonomy() -> None:
     vX, cX = intrinsic_commutation_components(pow_X)
     vY, cY = intrinsic_commutation_components(pow_Y)
     assert vX == vY == 12 and cX == 1 and cY == 2
-    print("[PASS] Minimal 85-element 3-partite holonomy complex verified: all 900 pairs mod 30 witnessed, intrinsic components 1 vs 2 (X not ~_2 Y).")
+    print("[PASS] 85-element 3-partite holonomy complex verified: all 900 pairs mod 30 witnessed, intrinsic components 1 vs 2 (X not ~_2 Y).")
 
 
 def test_parity_deck_flag_sharpness(primes: tuple[int, ...], k: int) -> None:
